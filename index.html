@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¡Feliz Cumpleaños Flor! 🌸🍔</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=VT323&family=Caveat:wght@700&display=swap"
+    rel="stylesheet">
+
+  <!-- FontAwesome for standard icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+  <!-- Background for falling/interactive items -->
+  <div id="bg-interactive"></div>
+
+  <!-- Nether Portal Transition Overlay -->
+  <div id="portal-transition" class="portal-overlay hidden">
+    <div class="portal-circle-mask"></div>
+    <div class="portal-frame-wrapper" id="nether-portal-frame">
+      <img src="/portal.gif" class="nether-portal-gif" alt="Nether Portal">
+    </div>
+  </div>
+
+  <!-- Valorant ACE Transition Overlay -->
+  <div id="valorant-transition" class="val-overlay hidden">
+    <!-- Simulated shooting sparks -->
+    <div class="shoot-line line-1"></div>
+    <div class="shoot-line line-2"></div>
+    <div class="shoot-line line-3"></div>
+    <div class="shoot-line line-4"></div>
+    <div class="shoot-line line-5"></div>
+    <!-- ACE Banner -->
+    <div class="ace-banner">
+      <div class="ace-header">ACE</div>
+      <div class="ace-player">Ciruelih</div>
+    </div>
+  </div>
+
+  <!-- Ambient Sound / Music Toggle Button -->
+  <button id="music-toggle" class="music-toggle-btn hidden" aria-label="Toggle Music">
+    <i class="fa-solid fa-volume-xmark" id="music-icon"></i>
+    <span class="music-label">Música</span>
+  </button>
+
+  <main id="app">
+    <!-- PHASE 1: Introduction / Welcome Card -->
+    <section id="sec-intro" class="section active">
+      <div class="glass-card fade-in">
+        <div class="heart-pulse-icon">💖</div>
+        <h1 class="intro-title">¡Hola Flor! ✨</h1>
+        <p class="intro-question">Este es tu regalo de cumpleaños de parte de Nyny. ¿Estás lista?</p>
+        <div class="intro-buttons">
+          <button id="btn-yes" class="btn btn-primary">Sí</button>
+          <button id="btn-no" class="btn btn-secondary">No</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 2: Minecraft Book Letter -->
+    <section id="sec-book" class="section hidden">
+      <div class="book-viewport">
+        <!-- 3D Book Container -->
+        <div id="minecraft-book" class="mc-book-container">
+          <!-- Leather Cover -->
+          <div class="book-cover left-cover"></div>
+
+          <!-- Inner Pages Container -->
+          <div class="book-pages">
+            <!-- Page Left -->
+            <div class="book-page page-left" id="page-left-content">
+              <!-- Content injected via JS -->
+            </div>
+
+            <!-- Page Right -->
+            <div class="book-page page-right" id="page-right-content">
+              <!-- Content injected via JS -->
+            </div>
+          </div>
+
+          <div class="book-cover right-cover"></div>
+        </div>
+
+        <!-- Minecraft Navigation Controls -->
+        <div class="mc-controls">
+          <button id="btn-book-prev" class="mc-btn mc-btn-nav hidden">&lt;</button>
+          <span id="book-page-num" class="mc-page-number">Pág. 1-2 de 6</span>
+          <button id="btn-book-next" class="mc-btn mc-btn-nav">&gt;</button>
+        </div>
+
+        <!-- Done / Close Button (Minecraft style) -->
+        <div class="mc-done-container hidden" id="mc-done-container">
+          <button id="btn-book-done" class="mc-btn mc-btn-large">Listo (Cerrar)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 3: Roblox & Valorant Memories -->
+    <section id="sec-memories" class="section hidden">
+      <div class="memories-container">
+        <h2 class="memories-title">Nuestros Momentos Juntos 🎮</h2>
+        <p class="memories-subtitle">Las risas, partidas y experiencias compartidas en nuestros juegos</p>
+
+        <div class="cards-grid">
+          <!-- Roblox Memory Card -->
+          <div class="memory-card roblox-card">
+            <div class="card-inner">
+              <div class="card-front">
+                <div class="game-logo roblox-logo">
+                  <!-- Real Roblox Logo Uploaded by User -->
+                  <img src="/roblox_logo.png" class="game-img" alt="Roblox Logo">
+                </div>
+                <h3>Roblox</h3>
+                <p class="card-tap-hint"><i class="fa-solid fa-hand-pointer"></i> Pasa el mouse para ver</p>
+              </div>
+              <div class="card-back">
+                <h3>El de ASMR jsjs</h3>
+                <p class="card-text">
+                  Fue el primer juego que jugamos juntos en Roblox, fue bien satisfactorio ir rompiendo cada cosa y que
+                  haga soniditos jsjs. Y después nos enviciamos con los Tycoons de la pizza. Cada mundo y jueguito a tu
+                  lado se convierte en un recuerdo increíble. La diversion no es el juego, es la persona con la que lo
+                  juegas.
+                </p>
+                <div class="game-decor">⭐ My Friends Forever ⭐</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Valorant Memory Card -->
+          <div class="memory-card valorant-card">
+            <div class="card-inner">
+              <div class="card-front">
+                <div class="game-logo valorant-logo">
+                  <!-- Real Valorant Logo Uploaded by User -->
+                  <img src="/valorant_logo.png" class="game-img" alt="Valorant Logo">
+                </div>
+                <h3>Valorant</h3>
+                <p class="card-tap-hint"><i class="fa-solid fa-hand-pointer"></i> Pasa el mouse para ver</p>
+              </div>
+              <div class="card-back">
+                <h3>Siempre Me Carreas florecita 👑</h3>
+                <p class="card-text">
+                  Te agradezco de corazón por carrearme siempre en las partidas. ¡Eres la mejor jugadora y siempre lo
+                  serás! Aunque te toquen trolls, jugar contigo siempre es una victoria.
+                </p>
+                <div class="game-decor">🔥 CARRIED BY THE BEST 🔥</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="memories-footer-btn">
+          <button id="btn-to-cat" class="btn btn-primary btn-glow">Ver sorpresa final 🎁</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 3.5: Cute Cat carrying a letter -->
+    <section id="sec-cat" class="section hidden">
+      <div class="cat-wrapper">
+        <div class="cat-interactive-box" id="cat-interactive">
+          <!-- Cute SVG Gato and Envelope -->
+          <svg class="cute-cat-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <g id="cat-body-group">
+              <!-- Cat Shadow -->
+              <ellipse cx="60" cy="98" rx="30" ry="8" fill="rgba(0,0,0,0.06)" />
+
+              <!-- Tail -->
+              <path d="M 85,92 C 95,92 105,82 100,70 C 95,58 90,68 90,75 C 90,82 85,88 85,92 Z" fill="#E8B4B8"
+                class="cat-tail-wag" />
+
+              <!-- Body -->
+              <rect x="42" y="58" width="36" height="38" rx="16" fill="#F0C2C6" />
+
+              <!-- Paws -->
+              <circle cx="50" cy="94" r="7" fill="#E8B4B8" />
+              <circle cx="70" cy="94" r="7" fill="#E8B4B8" />
+
+              <!-- Ears -->
+              <polygon points="34,35 48,15 50,35" fill="#E8B4B8" />
+              <polygon points="38,32 46,20 48,32" fill="#FFD1D5" />
+              <polygon points="86,35 72,15 70,35" fill="#E8B4B8" />
+              <polygon points="82,32 74,20 72,32" fill="#FFD1D5" />
+
+              <!-- Head -->
+              <circle cx="60" cy="45" r="26" fill="#F0C2C6" />
+
+              <!-- Eyes -->
+              <circle cx="48" cy="42" r="3" fill="#4A3E3D" />
+              <circle cx="72" cy="42" r="3" fill="#4A3E3D" />
+              <!-- Eye sparkles -->
+              <circle cx="49" cy="41" r="1" fill="white" />
+              <circle cx="73" cy="41" r="1" fill="white" />
+
+              <!-- Blush -->
+              <ellipse cx="44" cy="48" rx="4" ry="2" fill="#FFAAA6" opacity="0.6" />
+              <ellipse cx="76" cy="48" rx="4" ry="2" fill="#FFAAA6" opacity="0.6" />
+
+              <!-- Nose / Snout -->
+              <polygon points="58,47 62,47 60,49" fill="#E84A5F" />
+              <path d="M 57,51 Q 60,53 60,51 Q 60,53 63,51" stroke="#4A3E3D" stroke-width="1.5" fill="none" />
+            </g>
+
+            <!-- Interactive Letter in Mouth -->
+            <g id="mouth-letter" class="hover-envelope">
+              <!-- Envelope body -->
+              <rect x="35" y="52" width="50" height="30" rx="3" fill="#FFF0F2" stroke="#FF8EA1" stroke-width="2" />
+              <!-- Flaps -->
+              <polygon points="35,52 60,68 85,52" fill="#FFE3E8" stroke="#FF8EA1" stroke-width="1.5" />
+              <polygon points="35,82 60,68 85,82" fill="none" stroke="#FF8EA1" stroke-width="1.5" />
+              <!-- Heart Seal -->
+              <path d="M 60,69 C 59,66 56,66 56,69 C 56,71 60,74 60,74 C 60,74 64,71 64,69 C 64,66 61,66 60,69 Z"
+                fill="#FF4655" />
+            </g>
+          </svg>
+        </div>
+        <p class="cat-hint">🐈 ¡Un gatito te ha traído una carta!<br><span class="pulsing-text">Haz clic en el
+            sobre</span> para abrirla.</p>
+      </div>
+    </section>
+
+    <!-- PHASE 4: Final Surprise (Blooming Flower Box & Burger Rain) -->
+    <section id="sec-ending" class="section hidden">
+      <div class="ending-container">
+        <!-- Flower Decorated Message Box -->
+        <div class="flower-box-wrapper">
+          <!-- SVGs of decorative flowers around the frame -->
+          <div class="frame-flower top-left"></div>
+          <div class="frame-flower top-right"></div>
+          <div class="frame-flower bottom-left"></div>
+          <div class="frame-flower bottom-right"></div>
+
+          <div class="letter-box">
+            <h2 class="letter-title">¡Feliz Cumpleaños, Flor! 🎂🌸</h2>
+            <div class="letter-body">
+              <p>Querida Flor,</p>
+              <p>Espero que este pequeño detalle te saque una gran sonrisa hoy en tu día especial. Eres una amiga
+                maravillosa, y valoro muchísimo cada momento que pasamos jugando, charlando, riendonos o cualquier
+                tonteriahohota.</p>
+              <p>Que este nuevo año de vida venga cargado de muchísima felicidad, muchas victorias en Valorant
+                (sin trolls por favor) y momentos divertidos en tu vida de ahora en adelante, por y para siempre linda.
+              </p>
+              <p>¡Nunca olvides lo especial que eres! Siempre estaré aquí para ti, en las buenas y en las malas, porque
+                Te quiero muchisimo flor.</p>
+              <p class="letter-sign">Con mucho cariño,<br><span class="highlight-name">Nyny 💖</span></p>
+            </div>
+
+            <div class="confetti-button-wrapper">
+              <button id="btn-confetti" class="btn btn-accent"><i class="fa-solid fa-wand-magic-sparkles"></i> ¡Lanzar
+                confeti! 🎉</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/main.js"></script>
+</body>
+
+</html>
